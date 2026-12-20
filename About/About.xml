@@ -3,25 +3,47 @@
   <name>Claimable And Deconstructible</name>
   <packageId>Lilly.ClaimableAndDeconstructible</packageId>
   <author>Lilly</author>
-  <url>https://github.com/lilly1987</url>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/ClaimableAndDeconstructible</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>기존엔 적 기지에 처들어가면 적을 모두 소탕해야 점거 및 해체가 가능한데  
-이 모드는 적 소탕여부와 관계없이 해체지시 및 점거가 가능  
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>[한국어]
+적 기지에 남아 있는 적대 세력이 모두 제거되지 않았더라도, 조건을 만족하는 건물을 점거하거나 해체할 수 있도록 바닐라 건물 판정을 보완하는 RimWorld 1.7용 모드입니다. 건물의 Def와 컴포넌트가 허용하는 범위 안에서 점거·해체 가능 여부를 판정합니다.
 
-즉 적 기지 들어가자마자 적 건물 전부 점거해서 적이 못나오게하는 OP모드  
-해체 지시는 되는데 림이 해체까지 잘 하는지는 테스트가 완전히 안된 상태  
-</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.0</modVersion>
+[주요 기능]
+• 점거 가능 판정: Building.ClaimableBy의 바닐라 세력 제한을 대체합니다. 건물 Def의 Claimable 값이 true이고, 이미 지정된 세력 소유가 아니며, CompPreventClaimingBy가 점거를 막지 않는 경우 해당 세력이 점거할 수 있다고 판정합니다.
+• 해체 가능 판정: Building.DeconstructibleBy에서 CompForceDeconstructable 컴포넌트가 허용하면 해체 가능으로 판정합니다. 해당 컴포넌트가 없으면 건물 Def의 IsDeconstructible 값을 기준으로 합니다.
+• 설치 해제 작업 제한: WorkGiver_Uninstall 검사에서 점거 불가능한 Def를 비플레이어 세력 Pawn이 해체/설치 해제 작업으로 처리하지 못하도록 보호합니다.
+• 적 기지 활용: 플레이어 정착민이 적 기지의 조건에 맞는 구조물을 점거하거나 해체하도록 명령할 수 있습니다. 적 Pawn이 남아 있는 상황에서도 건물 판정 단계가 적대 세력 여부만으로 일괄 차단되지 않도록 합니다.
+
+[설정]
+• 옵션 > 모드 설정 > Claimable And Deconstructible에서 on Patch를 켜거나 끌 수 있습니다. 기본값은 켜짐입니다.
+• Debug는 패치 진단 로그 설정입니다.
+• 설정을 변경하면 Harmony 패치를 다시 적용합니다.
+
+[적용 범위 및 주의]
+• 점거는 Def의 Claimable 값과 CompPreventClaimingBy 결과를 따릅니다. 모든 건물을 무조건 점거할 수 있게 만들지는 않습니다.
+• 해체는 Def의 IsDeconstructible 또는 CompForceDeconstructable 조건을 따릅니다. 이 모드는 해체 작업 지시를 직접 생성하거나 Pawn의 작업을 강제로 완료하지 않습니다.
+• 실제 해체 작업의 예약, 도달 가능성, 작업자 조건 및 작업 완료는 바닐라 작업 시스템이 처리합니다. 모든 모드 건물과 상황에서 해체 작업이 정상 완료되는지는 완전히 검증되지 않았습니다.
+• Harmony가 필요합니다.
+
+[English]
+Allows eligible enemy-faction buildings to be claimed or considered deconstructible without requiring every hostile pawn on the map to be eliminated first. It adjusts vanilla building eligibility checks rather than creating or completing work orders itself.
+
+[Features]
+• Claiming: replaces the vanilla Building.ClaimableBy faction check. A building is claimable when its ThingDef is marked Claimable, it is not already owned by the requesting faction, and no CompPreventClaimingBy component blocks the claim.
+• Deconstruction: Building.DeconstructibleBy returns true when a component allows forced deconstruction through CompForceDeconstructable. Otherwise, the building's ThingDef must have IsDeconstructible enabled.
+• Uninstall protection: the WorkGiver_Uninstall check prevents non-player-faction pawns from uninstalling buildings whose Def is not claimable.
+• Enemy-base use: player colonists can be ordered to claim or deconstruct eligible structures while hostile pawns remain, subject to the Def and component rules above.
+
+[Settings]
+The on Patch checkbox in Options > Mod Settings > Claimable And Deconstructible enables or disables the Harmony patches (default: enabled). Debug controls diagnostic logging. Changing settings reapplies the patches.
+
+[Scope and limitations]
+The mod does not make every building claimable or deconstructible, create designations, bypass all work reservations, or instantly complete deconstruction. Vanilla reachability, worker eligibility, reservation, and job execution still apply. In-game deconstruction completion has not been fully verified for every building/mod combination. Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/ClaimableAndDeconstructible#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.8</modVersion>
 </ModMetaData>

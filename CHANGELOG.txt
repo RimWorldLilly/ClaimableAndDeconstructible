@@ -1,1 +1,6 @@
+v1.0.8
+- [문서] About 설명을 Claimable/CompPreventClaimingBy 및 IsDeconstructible/CompForceDeconstructable 판정, 설치 해제 보호, 미검증 제한에 맞춰 한국어/영어로 상세화
+- [문서] 개인 프로필 주소를 저장소 README·소스 통합 링크로 수정
+- [문서] README.MD를 실제 구현과 현재 설치·설정 흐름에 맞게 정리
+
 v1.0.0
