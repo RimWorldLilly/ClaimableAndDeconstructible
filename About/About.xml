@@ -1,9 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Claimable And Deconstructible</name>
   <packageId>Lilly.ClaimableAndDeconstructible</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/ClaimableAndDeconstructible</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
@@ -45,5 +46,5 @@ The on Patch checkbox in Options > Mod Settings > Claimable And Deconstructible 
 The mod does not make every building claimable or deconstructible, create designations, bypass all work reservations, or instantly complete deconstruction. Vanilla reachability, worker eligibility, reservation, and job execution still apply. In-game deconstruction completion has not been fully verified for every building/mod combination. Harmony is required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/ClaimableAndDeconstructible#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.8</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.9</modVersion>
 </ModMetaData>
