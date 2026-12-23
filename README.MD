@@ -1,38 +1,31 @@
+[AI 작업 가이드](AI_WORK_GUIDE.md) | [공통 개발 지침](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
+
 # Claimable And Deconstructible
 
-RimWorld 1.7 Harmony mod that adjusts building claim and deconstruction eligibility checks so eligible enemy-faction buildings can be claimed or marked deconstructible without first eliminating every hostile pawn on the map.
-
-## Features
-
-### Claiming
-
-Patches Building.ClaimableBy. A building is considered claimable when:
-- Its ThingDef has Claimable enabled.
-- It is not already owned by the faction requesting the claim.
-- No CompPreventClaimingBy component blocks the claim.
-
-This replaces the vanilla faction check, but it does not make every building claimable.
-
-### Deconstruction
-
-Patches Building.DeconstructibleBy:
-- A component may permit deconstruction through CompForceDeconstructable.
-- Otherwise, the building's ThingDef must have IsDeconstructible enabled.
-
-The mod changes the eligibility report; it does not create a deconstruction designation or complete the work instantly. Vanilla work reservations, reachability, worker eligibility, and job execution still apply. In-game deconstruction completion has not been fully verified for every building and mod combination.
-
-### Uninstall protection
-
-The WorkGiver_Uninstall check prevents non-player-faction pawns from uninstalling buildings whose Def is not claimable.
+RimWorld 1.7 Harmony mod that adjusts building claim and deconstruction eligibility while keeping each feature independently configurable.
 
 ## Settings
 
 Open Options > Mod Settings > Claimable And Deconstructible.
-- on Patch: enable/disable the Harmony patches. Default: enabled.
-- Debug: diagnostic logging toggle.
 
-## Requirements
+- **Enable all patches:** master switch for the mod's three Harmony features.
+- **Claim eligibility:** allows eligible buildings to be claimed according to their Def's `Claimable` flag and `CompPreventClaimingBy` components, without applying the vanilla enemy-faction restriction.
+- **Deconstruction eligibility:** preserves vanilla component overrides, god mode, same-faction ownership and `alwaysDeconstructible`, then allows the building when it is claimable by the requesting faction.
+- **Uninstall protection:** prevents non-player-faction pawns from uninstalling buildings whose Def does not allow claiming.
+- **Debug logging:** optional startup diagnostic message.
+
+The settings are evaluated by the patches at runtime, so toggling a feature does not require Harmony to unpatch and reapply methods.
+
+## Eligibility details
+
+The deconstruction check uses the actual faction argument. Vanilla's component override and Def eligibility conditions are retained. If the claim feature is disabled, the final claim check is delegated to the original vanilla `ClaimableBy` method.
+
+This mod changes eligibility reports only. It does not create work designations, bypass reservations or reachability, or instantly complete jobs. Actual job execution remains with RimWorld's vanilla work system.
+
+## Requirements and build
 
 - RimWorld 1.7
-- Harmony
+- Harmony 3.0
+- .NET SDK 10 or later
 
+Run root `Build.bat`. The .NET 10 project is in `Source/` and references game-root `Assembly-CSharp.dll`, `UnityStubs.dll`, and Harmony 3.0. Output: `Assemblies/ClaimableAndDeconstructible.dll`.

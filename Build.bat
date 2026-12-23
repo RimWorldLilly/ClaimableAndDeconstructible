@@ -1,45 +1,42 @@
 @echo off
 setlocal
+cd /d "%~dp0"
 
-set "MOD_ROOT=%~dp0"
-set "GAME_ROOT=%MOD_ROOT%..\.."
-set "PROJECT=%MOD_ROOT%Mod\ClaimableAndDeconstructible.csproj"
+set "GAME_ROOT=..\.."
+for %%I in ("%GAME_ROOT%") do set "GAME_ROOT=%%~fI"
 set "HARMONY_DLL=%GAME_ROOT%\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll"
+for %%I in ("%HARMONY_DLL%") do set "HARMONY_DLL=%%~fI"
 
 where dotnet >nul 2>&1
 if errorlevel 1 (
-    echo ERROR: Install the .NET 10 SDK before building this mod.
-    set "BUILD_EXIT_CODE=1"
-    goto :finish
+    echo ERROR: Install the .NET SDK 10 or later.
+    exit /b 1
+)
+for /f "tokens=1 delims=." %%V in ('dotnet --version') do set "SDK_MAJOR=%%V"
+if not defined SDK_MAJOR (
+    echo ERROR: Could not determine the .NET SDK version.
+    exit /b 1
+)
+if %SDK_MAJOR% LSS 10 (
+    echo ERROR: .NET SDK 10 or later is required.
+    exit /b 1
 )
 
 if not exist "%GAME_ROOT%\Assembly-CSharp.dll" (
-    echo ERROR: RimWorld Assembly-CSharp.dll not found: "%GAME_ROOT%\Assembly-CSharp.dll"
-    set "BUILD_EXIT_CODE=1"
-    goto :finish
+    echo ERROR: Assembly-CSharp.dll not found: "%GAME_ROOT%\Assembly-CSharp.dll"
+    exit /b 1
 )
-
 if not exist "%GAME_ROOT%\UnityStubs.dll" (
-    echo ERROR: RimWorld UnityStubs.dll not found: "%GAME_ROOT%\UnityStubs.dll"
-    set "BUILD_EXIT_CODE=1"
-    goto :finish
+    echo ERROR: UnityStubs.dll not found: "%GAME_ROOT%\UnityStubs.dll"
+    exit /b 1
 )
-
 if not exist "%HARMONY_DLL%" (
-    echo ERROR: Harmony 1.7 DLL not found: "%HARMONY_DLL%"
-    set "BUILD_EXIT_CODE=1"
-    goto :finish
+    echo ERROR: Harmony 3.0 DLL not found: "%HARMONY_DLL%"
+    exit /b 1
 )
 
-dotnet build "%PROJECT%" --configuration Release --nologo -p:GameRoot="%GAME_ROOT%"
-set "BUILD_EXIT_CODE=%ERRORLEVEL%"
+dotnet build "Source\ClaimableAndDeconstructible.csproj" --configuration Release --nologo
+if errorlevel 1 exit /b 1
 
-if "%BUILD_EXIT_CODE%"=="0" (
-    echo.
-    echo Build succeeded: "%MOD_ROOT%Assemblies\ClaimableAndDeconstructible.dll"
-)
-
-:finish
-if not "%BUILD_EXIT_CODE%"=="0" echo Build failed with exit code %BUILD_EXIT_CODE%.
-if /I not "%~1"=="/nopause" pause
-exit /b %BUILD_EXIT_CODE%
+echo Build succeeded: "%~dp0Assemblies\ClaimableAndDeconstructible.dll"
+exit /b 0
