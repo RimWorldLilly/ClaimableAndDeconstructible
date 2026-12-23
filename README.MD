@@ -29,3 +29,7 @@ This mod changes eligibility reports only. It does not create work designations,
 - .NET SDK 10 or later
 
 Run root `Build.bat`. The .NET 10 project is in `Source/` and references game-root `Assembly-CSharp.dll`, `UnityStubs.dll`, and Harmony 3.0. Output: `Assemblies/ClaimableAndDeconstructible.dll`.
+
+## GitHub Actions build
+
+Every branch push and manual workflow run builds the Release DLL on `windows-latest` with .NET SDK 10. CI uses the three reference assemblies from `RimWorldModBase/dll`. When the generated DLL differs, only `Assemblies/ClaimableAndDeconstructible.dll` is committed back to the same branch; About version and CHANGELOG are updated in that build commit.

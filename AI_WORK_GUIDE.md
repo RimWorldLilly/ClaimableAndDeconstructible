@@ -35,3 +35,7 @@ Target `net10.0`. References: game-root `Assembly-CSharp.dll`, game-root `UnityS
 ## Work instructions
 
 Read the shared [RimWorldModBase README.MD](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD) before changing the project. Preserve package ID and Harmony ID. Keep source in `Source/`, and update this guide and README when patch semantics change.
+
+## GitHub Actions
+
+`.github/workflows/build.yml` checks out `RimWorldModBase/dll`, installs .NET SDK 10, and builds `Source/ClaimableAndDeconstructible.csproj` with `GameRoot` and `HarmonyPath` pointing to those reference files. A changed Release DLL is committed to `Assemblies/ClaimableAndDeconstructible.dll`; unchanged output creates no commit. The build commit updates `About/About.xml` and `CHANGELOG.txt` and includes `[skip ci]`.
