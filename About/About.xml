@@ -14,10 +14,20 @@
 
 RimWorld 건물의 점거 및 해체 가능 판정을 보완하며, 각 기능을 개별적으로 켜고 끌 수 있습니다.
 
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/ClaimableAndDeconstructible/blob/master/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/ClaimableAndDeconstructible/blob/master/LICENSE
+
 More details:
 https://github.com/RimWorldLilly/ClaimableAndDeconstructible#readme
 
 Source code:
 https://github.com/RimWorldLilly/ClaimableAndDeconstructible</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.15</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.16</modVersion>
 </ModMetaData>
