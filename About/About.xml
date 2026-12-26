@@ -10,24 +10,26 @@
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <description>Adjusts the vanilla claim and deconstruction eligibility checks for buildings while keeping each feature independently configurable.
+  <description>[한국어]
+RimWorld 1.7에서 건물의 점거(Claim) 및 해체(Deconstruct) 가능 판정을 조정하는 Harmony 모드입니다. 세 기능을 모드 설정에서 독립적으로 제어하며, 실제 작업 지시·예약·이동·해체 수행은 바닐라 작업 시스템에 맡깁니다.
 
-RimWorld 건물의 점거 및 해체 가능 판정을 보완하며, 각 기능을 개별적으로 켜고 끌 수 있습니다.
+[설정 항목]
+• 모든 패치 활성화: 세 가지 Harmony 기능의 마스터 스위치입니다.
+• 점거 가능 판정: 건물 Def의 Claimable 값과 CompPreventClaimingBy 컴포넌트 조건을 기준으로 점거 가능 여부를 판정하되, 바닐라의 적대 세력 제한을 적용하지 않도록 합니다.
+• 해체 가능 판정: 실제 요청 세력을 사용하며, 컴포넌트 재정의·개발자 모드·동일 세력 소유·alwaysDeconstructible 등 바닐라 조건을 유지한 뒤 요청 세력의 점거 가능 여부를 반영합니다.
+• 설치 해제 보호: Def가 점거를 허용하지 않는 건물은 플레이어가 아닌 세력의 Pawn이 설치 해제하지 못하도록 보호합니다.
+• Debug logging: 시작 시 진단 로그를 출력합니다.
 
-[저작권 및 라이선스]
-저작권자: Copyright (C) 2026 Lilly
-라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
-라이선스 전문: https://github.com/RimWorldLilly/ClaimableAndDeconstructible/blob/master/LICENSE
+[작동 방식과 제한]
+설정은 실행 중인 Harmony 패치에서 확인하므로 옵션을 바꿀 때 패치를 해제하고 다시 적용할 필요가 없습니다. 점거 기능을 비활성화하면 최종 점거 판정은 바닐라 ClaimableBy 메서드에 위임합니다. 이 모드는 가능 여부 판정만 조정하며, 작업 지시를 자동 생성하거나 예약·도달 가능성 검사를 우회하거나 작업을 즉시 완료하지 않습니다.
 
-[Copyright &amp; License]
-Copyright holder: Copyright (C) 2026 Lilly
-License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/ClaimableAndDeconstructible/blob/master/LICENSE
+[English]
+Adjusts building claim and deconstruction eligibility in RimWorld 1.7 with three independently configurable Harmony features: claim eligibility, deconstruction eligibility, and protection against uninstalling non-claimable buildings by non-player factions. Vanilla component overrides, god mode, same-faction ownership, and alwaysDeconstructible checks are retained where applicable. Settings are evaluated at runtime. The mod changes eligibility checks only; it does not create work orders or bypass reservations, reachability, or job execution. Requires Harmony 3.0.
 
 More details:
-https://github.com/RimWorldLilly/ClaimableAndDeconstructible#readme
+https://github.com/RimWorldLilly/ClaimableAndDeconstructible/blob/master/README.MD
 
 Source code:
 https://github.com/RimWorldLilly/ClaimableAndDeconstructible</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.17</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.18</modVersion>
 </ModMetaData>
